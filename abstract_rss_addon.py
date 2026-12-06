@@ -134,7 +134,7 @@ class AbstractRssAddon:
 
                     elif path == ["rss", "channel", "item", "pubDate"] and elem.text:
                         _f = re.findall(
-                            "(\d{1,2}) (\w{3}) (\d{4}) (\d{2}):(\d{2}):(\d{2})", elem.text)
+                            r"(\d{1,2}) (\w{3}) (\d{4}) (\d{2}):(\d{2}):(\d{2})", elem.text)
 
                         if _f:
                             _m = _MONTHS.index(_f[0][1]) + 1
