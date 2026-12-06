@@ -18,9 +18,9 @@ def http_request(addon, url, headers=dict(), method="GET", data=None):
 
     try:
         if method == "POST" and data:
-            res = req(url, headers=headers, data=data)
+            res = req(url, headers=headers, data=data, timeout=1)
         else:
-            res = req(url, headers=headers)
+            res = req(url, headers=headers, timeout=1)
 
     except requests.exceptions.RequestException as error:
         xbmc.log("Request Exception: %s" % str(error), xbmc.LOGERROR)
